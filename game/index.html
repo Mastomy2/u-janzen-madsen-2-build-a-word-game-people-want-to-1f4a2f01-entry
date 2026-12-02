@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainspell — the word game where every word must link to the last</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🔗 CHAINSPELL</div>
+    <div class="hud" id="hud">
+      <span class="hud-item">LEVEL <b id="hud-level">1</b>/3</span>
+      <span class="hud-item">SCORE <b id="hud-score">0</b></span>
+      <span class="hud-item">TARGET <b id="hud-target">250</b></span>
+      <span class="hud-item">TIME <b id="hud-time">75</b>s</span>
+      <span class="hud-item">LIVES <b id="hud-lives">♥♥♥</b></span>
+    </div>
+  </header>
+
+  <main id="layout">
+    <aside id="left-panel">
+      <section class="panel" id="chain-panel">
+        <h2>🔗 THE CHAIN</h2>
+        <p id="chain-status">Spell any word to start the chain!</p>
+        <p id="chain-need" class="need">Next word must start with: <b>—</b></p>
+        <p id="chain-mult" class="mult">Chain ×1</p>
+        <p id="golden-line">⭐ Golden letter: <b id="golden-letter">E</b> — words using it score ×2!</p>
+      </section>
+      <section class="panel" id="howto-panel">
+        <h2>📖 HOW TO PLAY</h2>
+        <ol>
+          <li>Letters rain down. <b>Click touching tiles</b> to spell a word (3+ letters).</li>
+          <li>Press <b>Enter</b> or <b>Submit</b>. Real words score points.</li>
+          <li><b>The twist:</b> your next word must <b>start with the last letter</b> of the word you just spelled — keep the chain going and the multiplier grows!</li>
+          <li>Words with the <b>⭐ golden letter</b> score double.</li>
+          <li>Reach the target before time runs out. A full column costs a ♥.</li>
+        </ol>
+        <p class="controls">Controls: mouse click tiles · <b>Enter</b> submit · <b>Backspace</b> undo tile · <b>Esc</b> clear · <b>H</b> help</p>
+      </section>
+    </aside>
+
+    <section id="board-wrap">
+      <div id="board" role="grid" aria-label="Letter board"></div>
+      <div id="wordbar">
+        <span id="current-word" aria-live="polite">—</span>
+        <span id="feedback" role="status"></span>
+      </div>
+      <div id="actions">
+        <button id="btn-submit" type="button">✓ Submit (Enter)</button>
+        <button id="btn-undo" type="button">↩ Undo (Bksp)</button>
+        <button id="btn-clear" type="button">✕ Clear (Esc)</button>
+        <button id="btn-help" type="button">? How to play (H)</button>
+      </div>
+    </section>
+
+    <aside id="right-panel">
+      <section class="panel" id="found-panel">
+        <h2>✅ WORDS FOUND <span id="found-count">0</span></h2>
+        <ul id="found-list"></ul>
+        <p id="best-word">Best word: —</p>
+      </section>
+      <section class="panel" id="tip-panel">
+        <h2>💡 TIP</h2>
+        <p>Long words pay <b>length² × 10</b>. A 6-letter word in a ×3 chain with the golden letter is worth <b>2,160</b> points!</p>
+        <p>Plan ahead: end your word on a letter that starts many words — <b>E, S, T, A, R</b> are chain-friendly.</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
